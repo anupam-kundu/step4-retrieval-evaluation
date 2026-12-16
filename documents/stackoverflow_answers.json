@@ -1,0 +1,127 @@
+{
+  "items": [
+    {
+      "owner": {
+        "account_id": 6899023,
+        "reputation": 22570,
+        "user_id": 5299236,
+        "user_type": "registered",
+        "accept_rate": 97,
+        "profile_image": "https://i.sstatic.net/wkPBy.jpg?s=256",
+        "display_name": "Remi Guan",
+        "link": "https://stackoverflow.com/users/5299236/remi-guan"
+      },
+      "is_accepted": true,
+      "score": 118,
+      "last_activity_date": 1453043571,
+      "last_edit_date": 1495541422,
+      "creation_date": 1453013755,
+      "answer_id": 34835952,
+      "question_id": 34835951,
+      "content_license": "CC BY-SA 3.0",
+      "body": "<p><a href=\"https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions\" rel=\"noreferrer\">From <strong>the documentation</strong>:</a></p>\n\n<blockquote>\n  <p>List comprehensions provide a concise way to create lists. Common applications are to make new lists where each element is the result of some operations applied to each member of another sequence or iterable, or to create a subsequence of those elements that satisfy a certain condition.</p>\n</blockquote>\n\n<hr>\n\n<p>About your question, the list comprehension does the same thing as the following \"plain\" Python code:</p>\n\n<pre><code>&gt;&gt;&gt; l = [] \n&gt;&gt;&gt; for x in range(10):\n...     l.append(x**2)\n&gt;&gt;&gt; l\n[0, 1, 4, 9, 16, 25, 36, 49, 64, 81]\n</code></pre>\n\n<p>How do you write it in one line? Hmm...we can...probably...use <a href=\"https://docs.python.org/3/library/functions.html#map\" rel=\"noreferrer\"><code>map()</code></a> with <a href=\"https://docs.python.org/3/tutorial/controlflow.html#lambda-expressions\" rel=\"noreferrer\"><code>lambda</code></a>:</p>\n\n<pre><code>&gt;&gt;&gt; list(map(lambda x: x**2, range(10)))\n[0, 1, 4, 9, 16, 25, 36, 49, 64, 81]\n</code></pre>\n\n<p>But isn't it clearer and simpler to just use a list comprehension?</p>\n\n<pre><code>&gt;&gt;&gt; [x**2 for x in range(10)]\n[0, 1, 4, 9, 16, 25, 36, 49, 64, 81]\n</code></pre>\n\n<hr>\n\n<p>Basically, we can do anything with <code>x</code>. Not only <code>x**2</code>. For example, run a method of <code>x</code>:</p>\n\n<pre><code>&gt;&gt;&gt; [x.strip() for x in ('foo\\n', 'bar\\n', 'baz\\n')]\n['foo', 'bar', 'baz']\n</code></pre>\n\n<p>Or use <code>x</code> as another function's argument:</p>\n\n<pre><code>&gt;&gt;&gt; [int(x) for x in ('1', '2', '3')]\n[1, 2, 3]\n</code></pre>\n\n<p>We can also, for example, use <code>x</code> as the key of a <code>dict</code> object. Let's see:</p>\n\n<pre><code>&gt;&gt;&gt; d = {'foo': '10', 'bar': '20', 'baz': '30'}\n&gt;&gt;&gt; [d[x] for x in ['foo', 'baz']]\n['10', '30']\n</code></pre>\n\n<p>How about a combination?  </p>\n\n<pre><code>&gt;&gt;&gt; d = {'foo': '10', 'bar': '20', 'baz': '30'}\n&gt;&gt;&gt; [int(d[x].rstrip('0')) for x in ['foo', 'baz']]\n[1, 3]\n</code></pre>\n\n<p>And so on.</p>\n\n<hr>\n\n<p>You can also use <code>if</code> or <code>if...else</code> in a list comprehension. For example, you only want odd numbers in <code>range(10)</code>. You can do:</p>\n\n<pre><code>&gt;&gt;&gt; l = []\n&gt;&gt;&gt; for x in range(10):\n...     if x%2:\n...         l.append(x)\n&gt;&gt;&gt; l\n[1, 3, 5, 7, 9]\n</code></pre>\n\n<p>Ah that's too complex. What about the following version?</p>\n\n<pre><code>&gt;&gt;&gt; [x for x in range(10) if x%2]\n[1, 3, 5, 7, 9]\n</code></pre>\n\n<p>To use an <code>if...else</code> ternary expression, you need put the <code>if ... else ...</code> after <code>x</code>, <strong>not</strong> after <code>range(10)</code>:</p>\n\n<pre><code>&gt;&gt;&gt; [i if i%2 != 0 else None for i in range(10)]\n[None, 1, None, 3, None, 5, None, 7, None, 9]\n</code></pre>\n\n<hr>\n\n<p>Have you heard about <a href=\"https://docs.python.org/3/tutorial/datastructures.html#nested-list-comprehensions\" rel=\"noreferrer\"><strong>nested list comprehension</strong></a>? You can put <em>two or more <code>for</code>s in one list comprehension</em>. For example:</p>\n\n<pre><code>&gt;&gt;&gt; [i for x in [[1, 2, 3], [4, 5, 6]] for i in x]\n[1, 2, 3, 4, 5, 6]\n\n&gt;&gt;&gt; [j for x in [[[1, 2], [3]], [[4, 5], [6]]] for i in x for j in i]\n[1, 2, 3, 4, 5, 6]\n</code></pre>\n\n<p>Let's talk about the first part, <code>for x in [[1, 2, 3], [4, 5, 6]]</code> which gives <code>[1, 2, 3]</code> and <code>[4, 5, 6]</code>. Then, <code>for i in x</code> gives <code>1</code>, <code>2</code>, <code>3</code> and <code>4</code>, <code>5</code>, <code>6</code>. </p>\n\n<p><strong>Warning:</strong> You always need put <code>for x in [[1, 2, 3], [4, 5, 6]]</code> <strong>before</strong> <code>for i in x</code>:</p>\n\n<pre><code>&gt;&gt;&gt; [j for j in x for x in [[1, 2, 3], [4, 5, 6]]]\nTraceback (most recent call last):\n  File \"&lt;input&gt;\", line 1, in &lt;module&gt;\nNameError: name 'x' is not defined\n</code></pre>\n\n<hr>\n\n<p>We also have <em>set comprehensions</em>, <em>dict comprehensions</em>, and <em>generator expressions</em>.</p>\n\n<p><strong>set comprehensions</strong> and list comprehensions are basically the same, but the former returns a <em>set</em> instead of a <em>list</em>:</p>\n\n<pre><code>&gt;&gt;&gt; {x for x in [1, 1, 2, 3, 3, 1]}\n{1, 2, 3}\n</code></pre>\n\n<p>It's the same as:</p>\n\n<pre><code>&gt;&gt;&gt; set([i for i in [1, 1, 2, 3, 3, 1]])\n{1, 2, 3}\n</code></pre>\n\n<p>A <a href=\"https://www.python.org/dev/peps/pep-0274/\" rel=\"noreferrer\"><strong>dict comprehension</strong></a> <em>looks like</em> a set comprehension, but it uses <code>{key: value for key, value in ...}</code> or <code>{i: i for i in ...}</code> instead of  <code>{i for i in ...}</code>.</p>\n\n<p>For example:</p>\n\n<pre><code>&gt;&gt;&gt; {i: i**2 for i in range(5)}\n{0: 0, 1: 1, 2: 4, 3: 9, 4: 16}\n</code></pre>\n\n<p>And it equals:</p>\n\n<pre><code>&gt;&gt;&gt; d = {}\n&gt;&gt;&gt; for i in range(5):\n...     d[i] = i**2\n&gt;&gt;&gt; d\n{0: 0, 1: 1, 2: 4, 3: 9, 4: 16}\n</code></pre>\n\n<p>Does <code>(i for i in range(5))</code> give a <em>tuple</em>? No!, it's a <a href=\"https://www.python.org/dev/peps/pep-0289/\" rel=\"noreferrer\"><strong>generator expression</strong></a>. Which returns a <strong>generator</strong>:</p>\n\n<pre><code>&gt;&gt;&gt; (i for i in range(5))\n&lt;generator object &lt;genexpr&gt; at 0x7f52703fbca8&gt;\n</code></pre>\n\n<p>It's the same as:</p>\n\n<pre><code>&gt;&gt;&gt; def gen():\n...     for i in range(5):\n...         yield i\n&gt;&gt;&gt; gen()\n&lt;generator object gen at 0x7f5270380db0&gt;\n</code></pre>\n\n<p>And you can use it as a generator:</p>\n\n<pre><code>&gt;&gt;&gt; gen = (i for i in range(5))\n&gt;&gt;&gt; next(gen)\n0\n&gt;&gt;&gt; next(gen)\n1\n&gt;&gt;&gt; list(gen)\n[2, 3, 4]\n&gt;&gt;&gt; next(gen)\nTraceback (most recent call last):\n  File \"&lt;input&gt;\", line 1, in &lt;module&gt;\nStopIteration\n</code></pre>\n\n<p><strong>Note:</strong> If you use a list comprehension <em>inside a function</em>, you don't need the <code>[]</code> if that function could loop over a generator. For example, <a href=\"https://docs.python.org/3/library/functions.html#sum\" rel=\"noreferrer\"><code>sum()</code></a>:</p>\n\n<pre><code>&gt;&gt;&gt; sum(i**2 for i in range(5))\n30\n</code></pre>\n\n<p><strong>Related</strong> (about generators): <a href=\"https://stackoverflow.com/questions/1756096/understanding-generators-in-python\">Understanding Generators in Python</a>.</p>\n"
+    },
+    {
+      "owner": {
+        "account_id": 7610133,
+        "reputation": 42261,
+        "user_id": 5771269,
+        "user_type": "registered",
+        "profile_image": "https://i.sstatic.net/PGQYU.png?s=256",
+        "display_name": "cdlane",
+        "link": "https://stackoverflow.com/users/5771269/cdlane"
+      },
+      "is_accepted": false,
+      "score": 9,
+      "last_activity_date": 1454388050,
+      "last_edit_date": 1454388050,
+      "creation_date": 1453404099,
+      "answer_id": 34932520,
+      "question_id": 34835951,
+      "content_license": "CC BY-SA 3.0",
+      "body": "<p>There are list, dictionary, and set comprehensions, but no tuple comprehensions (though do explore \"generator expressions\").</p>\n\n<p>They address the problem that traditional loops in Python are statements (don't return anything) not expressions which return a value.</p>\n\n<p>They are not the solution to every problem and can be rewritten as traditional loops. They become awkward when state needs to be maintained &amp; updated between iterations.</p>\n\n<p>They typically consist of:</p>\n\n<pre><code>[&lt;output expr&gt; &lt;loop expr &lt;input expr&gt;&gt; &lt;optional predicate expr&gt;]\n</code></pre>\n\n<p>but can be twisted in lots of interesting and bizarre ways.</p>\n\n<p>They can be analogous to the traditional <code>map()</code> and <code>filter()</code> operations which still exist in Python and continue to be used.</p>\n\n<p>When done well, they have a high satisfaction quotient.</p>\n"
+    },
+    {
+      "owner": {
+        "account_id": 5189446,
+        "reputation": 983,
+        "user_id": 4637427,
+        "user_type": "registered",
+        "profile_image": "https://www.gravatar.com/avatar/271b71702611821e97400b75d718d3e8?s=256&d=identicon&r=PG&f=y&so-version=2",
+        "display_name": "Dave Rove",
+        "link": "https://stackoverflow.com/users/4637427/dave-rove"
+      },
+      "is_accepted": false,
+      "score": 7,
+      "last_activity_date": 1536656415,
+      "creation_date": 1536656415,
+      "answer_id": 52272331,
+      "question_id": 34835951,
+      "content_license": "CC BY-SA 4.0",
+      "body": "<p>If you prefer a more visual way of figuring out what's going on then maybe this will help:</p>\n\n<pre><code># for the example in the question...\n\ny = []\nfor x in range(10):\n    y += [x**2]\n\n# is equivalent to...\n\ny = [x**2 for x in range(10)]\n\n# for a slightly more complex example, it is useful\n# to visualize  where the various x's end up...\n\na = [1,2,3,4]\nb = [3,4,5,6]\nc = []\n\nfor x in a:\n          if x in b:\n                  c += [x]\n#   \\         \\        /\n#    \\    _____\\______/\n#     \\  /      \\\n#      \\/        \\\n#      /\\         \\\n#     /  \\         \\\n#    /    \\         \\\nc = [x for x in a if x in b]\n\nprint(c)\n</code></pre>\n\n<p>...produces the output <code>[3, 4]</code></p>\n"
+    },
+    {
+      "owner": {
+        "account_id": 4544875,
+        "reputation": 13759,
+        "user_id": 3691783,
+        "user_type": "registered",
+        "accept_rate": 100,
+        "profile_image": "https://www.gravatar.com/avatar/18bfba7d4beb1c210fa670cf57c66f4b?s=256&d=identicon&r=PG",
+        "display_name": "Matt Messersmith",
+        "link": "https://stackoverflow.com/users/3691783/matt-messersmith"
+      },
+      "is_accepted": false,
+      "score": 7,
+      "last_activity_date": 1537540559,
+      "creation_date": 1537540559,
+      "answer_id": 52446007,
+      "question_id": 34835951,
+      "content_license": "CC BY-SA 4.0",
+      "body": "<p>I've seen a lot of confusion lately (on other SO questions and from coworkers) about how list comprehensions work. A wee bit of math education can help with <em>why</em> the syntax is like this, and what list comprehensions really mean.</p>\n\n<h2>The syntax</h2>\n\n<p>It's best to think of list comprehensions as predicates over a set/collection, like we would in mathematics by using set builder notation. The notation actually feels pretty natural to me, because I hold an undergrad degree in Mathematics. But forget about me, Guido van Rossum (inventor of Python) holds a masters in Mathematics and has a math background.</p>\n\n<h2>Set builder notation crash course</h2>\n\n<p>Here's the (very basics) of how set builder notation works:</p>\n\n<p><a href=\"https://i.sstatic.net/MRPIy.png\" rel=\"noreferrer\"><img src=\"https://i.sstatic.net/MRPIy.png\" alt=\"enter image description here\"></a></p>\n\n<p>So, this set builder notation represents the set of numbers that are strictly positive (i.e. <code>[1,2,3,4,...]</code>).</p>\n\n<h2>Points of confusion</h2>\n\n<p>1) <strong>The predicate filter in set builder notation only specifies which items we want to keep, and list comprehension predicates do the same thing.</strong> You don't have to include special logic for omitting items, they are omitted unless included by the predicate. The empty predicate (i.e. no conditional at the end) includes all items in the given collection.</p>\n\n<p>2) <strong>The predicate filter in set builder notation goes at the end, and similarly in list comprehensions.</strong> (some) Beginners think something like <code>[x &lt; 5 for x in range(10)]</code> will give them the list <code>[0,1,2,3,4]</code>, when in fact it outputs <code>[True, True, True, True, True, False, False, False, False, False]</code>. We get the output <code>[True, True, True, True, True, False, False, False, False, False]</code> because we asked Python to evaluate <code>x &lt; 5</code> for <em>all</em> items in <code>range(10)</code>. No predicate implies that we get everything from the set (just like in set builder notation).</p>\n\n<p><strong>If you keep set builder notation in the back of your mind while using list comprehensions, they're a bit easier to swallow.</strong></p>\n\n<p>HTH!</p>\n"
+    },
+    {
+      "owner": {
+        "account_id": 4564466,
+        "reputation": 71913,
+        "user_id": 3705840,
+        "user_type": "registered",
+        "accept_rate": 97,
+        "profile_image": "https://i.sstatic.net/a7ybc.png?s=256",
+        "display_name": "lmiguelvargasf",
+        "link": "https://stackoverflow.com/users/3705840/lmiguelvargasf"
+      },
+      "is_accepted": false,
+      "score": 3,
+      "last_activity_date": 1568293412,
+      "last_edit_date": 1568293412,
+      "creation_date": 1568234717,
+      "answer_id": 57896581,
+      "question_id": 34835951,
+      "content_license": "CC BY-SA 4.0",
+      "body": "<p><strong>Introduction</strong></p>\n\n<blockquote>\n  <p>A list comprehension is a high level, declarative way to create a list in Python. The main benefits of comprehensions are readability and maintainability. A lot of people find them very readable, and even developers who have never seen them before can usually guess correctly what it means.</p>\n</blockquote>\n\n<pre class=\"lang-py prettyprint-override\"><code># Snippet 1\nsquares = [n ** 2 for n in range(5)]\n\n# Snippet 2\nsquares = []\nfor n in range(5):\n    squares.append(n ** 2)\n</code></pre>\n\n<p>Both snippets of code will produce <code>squares</code> to be equal to <code>[0, 1, 4, 9, 16]</code>.</p>\n\n<p>Notice that in the first snippet, what you type is declaring what kind of list you want, while the second is specifying how to create it. This is why a comprehension is a high-level and declarative.</p>\n\n<p><strong>Syntax</strong></p>\n\n<pre class=\"lang-py prettyprint-override\"><code>[EXPRESSION for VARIABLE in SEQUENCE]\n</code></pre>\n\n<p><code>EXPRESSION</code> is any Python expression, but it is typical to have some variable in it. This variable is stated in <code>VARIABLE</code> field. <code>SEQUENCE</code> defines the source of values the variable enumerates through.</p>\n\n<p>Considering Snippet 1, <code>[n ** 2 for n in range(5)]</code>:</p>\n\n<ul>\n<li><code>EXPRESSION</code> is <code>n ** 2</code></li>\n<li><code>VARIABLE</code> is <code>n</code></li>\n<li><code>SEQUENCE</code> is <code>range(5)</code></li>\n</ul>\n\n<p>Notice that if you check the type of <code>squares</code> you will get that the list comprehension is just a regular list:</p>\n\n<pre><code>&gt;&gt;&gt; type(squares)\n&lt;class 'list'&gt;\n</code></pre>\n\n<p><strong>More about EXPRESSION</strong></p>\n\n<p>The expression can be anything that reduces to a value:</p>\n\n<ul>\n<li>Arithmetic expressions such as <code>n ** 2 + 3 * n + 1</code></li>\n<li>A function call like <code>f(n)</code> using <code>n</code> as variable</li>\n<li>A slice operation like <code>s[::-1]</code></li>\n<li>Method calls <code>bar.foo()</code></li>\n<li>...</li>\n</ul>\n\n<p>Some examples:</p>\n\n<pre class=\"lang-py prettyprint-override\"><code>&gt;&gt;&gt; [2 * x + 3 for x in range(5)]\n[3, 5, 7, 9, 11]\n&gt;&gt;&gt; [abs(num) for num in range(-5, 5)]\n[5, 4, 3, 2, 1, 0, 1, 2, 3, 4]\n&gt;&gt;&gt; animals = ['dog', 'cat', 'lion', 'tiger']\n&gt;&gt;&gt; [animal.upper() for animal in animals]\n['DOG', 'CAT', 'LION', 'TIGER']\n</code></pre>\n\n<p><strong>Filtering:</strong></p>\n\n<p>The order of elements in the final list is determined by the order of <code>SEQUENCE</code>. However, you can filter out elements adding an <code>if</code> clause:</p>\n\n<pre class=\"lang-py prettyprint-override\"><code>[EXPRESSION for VARIABLE in SEQUENCE if CONDITION]\n</code></pre>\n\n<p><code>CONDITION</code> is an expression that evaluates to <code>True</code> or <code>False</code>. Technically, the condition doesn't have to depend upon <code>VARIABLE</code>, but it typically uses it.</p>\n\n<p>Examples:</p>\n\n<pre class=\"lang-py prettyprint-override\"><code>&gt;&gt;&gt; [n ** 2 for n in range(5) if n % 2 == 0]\n[0, 4, 16]\n&gt;&gt;&gt; animals = ['dog', 'cat', 'lion', 'tiger']\n&gt;&gt;&gt; [animal for animal in animals if len(animal) == 3]\n['dog', 'cat']\n</code></pre>\n\n<p>Also, remember that Python allows you to write other kinds of comprehensions other than lists:</p>\n\n<ul>\n<li>dictionary comprehensions</li>\n<li>set comprehensions</li>\n</ul>\n"
+    },
+    {
+      "owner": {
+        "account_id": 14567808,
+        "reputation": 12821,
+        "user_id": 10521959,
+        "user_type": "registered",
+        "profile_image": "https://i.sstatic.net/DymiN.png?s=256",
+        "display_name": "Yaakov Bressler",
+        "link": "https://stackoverflow.com/users/10521959/yaakov-bressler"
+      },
+      "is_accepted": false,
+      "score": 0,
+      "last_activity_date": 1708380992,
+      "creation_date": 1708380992,
+      "answer_id": 78023848,
+      "question_id": 34835951,
+      "content_license": "CC BY-SA 4.0",
+      "body": "<p>For those looking for a <em><strong>nested inline operator</strong></em>:</p>\n<pre class=\"lang-py prettyprint-override\"><code>[(i,j) for i in range(8) for j in range(8)]\n</code></pre>\n<p>Which is equivalent to <a href=\"https://docs.python.org/2/library/itertools.html#itertools.product\" rel=\"nofollow noreferrer\"><code>itertools.product</code></a>:</p>\n<pre class=\"lang-py prettyprint-override\"><code>from itertools import product\n\nlist(product(range(8), range(8)))\n</code></pre>\n<p>For additional context, this is equivalent to the following nested loops:</p>\n<pre class=\"lang-py prettyprint-override\"><code>results = []\nfor i in range(8):\n    for j in range(8):\n        coord = (i, j)\n        results.append(coord)\n</code></pre>\n"
+    }
+  ],
+  "has_more": false,
+  "quota_max": 300,
+  "quota_remaining": 298
+}

@@ -1,0 +1,722 @@
+{
+  "question_count": 20,
+  "retrieval_hits": 18,
+  "retrieval_hit_rate": 0.9,
+  "manual_review_required": true,
+  "results": [
+    {
+      "id": "q01",
+      "question": "What is a list comprehension in Python?",
+      "expected_sections": [
+        "answer_1",
+        "answer_5"
+      ],
+      "expected_topics": [
+        "definition"
+      ],
+      "answer": "A list comprehension in Python is a concise way to create lists. It allows you to generate new lists based on existing sequences or iterables, applying operations to each member of the sequence. The syntax is similar to a \"for\" loop, where you specify what kind of list you want and how to create it. List comprehensions are particularly useful for creating lists from iterables, applying transformations, or filtering elements based on conditions. They offer a high level of readability and maintainability compared to traditional loops, making code more concise and easier to understand.",
+      "retrieved_sources": [
+        {
+          "passage_id": "answer_5_1",
+          "section": "answer_5",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.846084
+        },
+        {
+          "passage_id": "answer_1_1",
+          "section": "answer_1",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.799665
+        },
+        {
+          "passage_id": "answer_5_5",
+          "section": "answer_5",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.792502
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_error": null,
+      "failure_reasons": [],
+      "manual_review_required": true
+    },
+    {
+      "id": "q02",
+      "question": "What does [x ** 2 for x in range(10)] produce?",
+      "expected_sections": [
+        "question",
+        "answer_1"
+      ],
+      "expected_topics": [
+        "example_output"
+      ],
+      "answer": "The expression `[x ** 2 for x in range(10)]` produces a list of squares from `0` to `9`. The result is:\n\n```\n[0, 1, 4, 9, 16, 25, 36, 49, 64, 81]\n```\n\nThis is the list comprehension equivalent of `y = [x**2 for x in range(10)]`.",
+      "retrieved_sources": [
+        {
+          "passage_id": "question_1",
+          "section": "question",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.689589
+        },
+        {
+          "passage_id": "answer_3_1",
+          "section": "answer_3",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.673723
+        },
+        {
+          "passage_id": "answer_3_2",
+          "section": "answer_3",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.647662
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_error": null,
+      "failure_reasons": [],
+      "manual_review_required": true
+    },
+    {
+      "id": "q03",
+      "question": "How can a list comprehension be rewritten using a regular for loop?",
+      "expected_sections": [
+        "answer_1"
+      ],
+      "expected_topics": [
+        "equivalent_loop"
+      ],
+      "answer": "A list comprehension can be rewritten using a regular for loop by explicitly listing each element in the desired sequence. For example:\n\n```python\nsquares = []\nfor n in range(5):\n    squares.append(n ** 2)\n```\n\nThis code achieves the same result as the list comprehension `[n ** 2 for n in range(5)]` but explicitly constructs the list by iterating over `range(5)` and appending each squared value to `squares`. This approach allows for better control over the state of the list and can be more readable in certain cases.",
+      "retrieved_sources": [
+        {
+          "passage_id": "answer_1_1",
+          "section": "answer_1",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.744289
+        },
+        {
+          "passage_id": "answer_5_1",
+          "section": "answer_5",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.743037
+        },
+        {
+          "passage_id": "answer_2_1",
+          "section": "answer_2",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.714947
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_error": null,
+      "failure_reasons": [],
+      "manual_review_required": true
+    },
+    {
+      "id": "q04",
+      "question": "Why are list comprehensions considered concise?",
+      "expected_sections": [
+        "answer_1",
+        "answer_5"
+      ],
+      "expected_topics": [
+        "conciseness"
+      ],
+      "answer": "List comprehensions are considered concise because they allow for a high level, declarative way to create lists in Python. The syntax is designed to be natural and intuitive, making it easier for developers to read and understand the code. This is particularly useful when working with large datasets or complex operations, as it reduces redundancy and makes the code more readable. The concise nature of list comprehensions also facilitates maintainability, as they allow for quick changes to the underlying logic without affecting other parts of the code. This is demonstrated by both snippets provided, where one uses a list comprehension and another uses an explicit loop to achieve the same result. The syntax of list comprehensions is designed to be similar to set builder notation, which can help developers understand the concept more easily. This makes list comprehensions a powerful tool for Python programmers, especially those new to the language or working with complex data structures.",
+      "retrieved_sources": [
+        {
+          "passage_id": "answer_5_1",
+          "section": "answer_5",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.771144
+        },
+        {
+          "passage_id": "answer_4_1",
+          "section": "answer_4",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.761056
+        },
+        {
+          "passage_id": "answer_1_1",
+          "section": "answer_1",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.740759
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_error": null,
+      "failure_reasons": [],
+      "manual_review_required": true
+    },
+    {
+      "id": "q05",
+      "question": "How can a list comprehension filter values from a sequence?",
+      "expected_sections": [
+        "answer_1"
+      ],
+      "expected_topics": [
+        "filtering"
+      ],
+      "answer": "A list comprehension in Python allows you to create a new list by applying an expression to each element of an existing sequence. The syntax is as follows:\n\n```python\n[expression for item in iterable if condition]\n```\n\nHere's how it works:\n1. **Expression**: This is the operation that you want to perform on each item in the iterable.\n2. **Item**: This is the variable that holds the current element from the iterable being processed.\n3. **Iterable**: The sequence of items to process, such as a list or tuple.\n4. **Condition**: An optional expression that determines whether the item should be included in the resulting list.\n\nFor example, to square each number from 0 to 4:\n\n```python\nsquares = [n ** 2 for n in range(5)]\n```\n\nThis creates a list of squares from `0` to `4`.\n\nTo filter elements based on a condition, you can use an **if** clause:\n\n```python\nsquares = [n ** 2 for n in range(5) if n % 2 == 0]\n```\n\nThis creates a list of even squares from `0` to `4`.\n\n**Example**: Filtering odd numbers:\n\n```python\nsquares = [n ** 2 for n in range(5) if n % 2 != 0]\n```\n\nThis creates a list of odd squares from `0` to `4`.\n\n**Note**: The order of elements in the final list is determined by the **order** of the sequence. If you need to maintain a specific order, you can use `sorted()` or other methods instead of list comprehensions.",
+      "retrieved_sources": [
+        {
+          "passage_id": "answer_5_1",
+          "section": "answer_5",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.722811
+        },
+        {
+          "passage_id": "answer_1_1",
+          "section": "answer_1",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.722171
+        },
+        {
+          "passage_id": "answer_5_4",
+          "section": "answer_5",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.716785
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_error": null,
+      "failure_reasons": [],
+      "manual_review_required": true
+    },
+    {
+      "id": "q06",
+      "question": "What list is produced by [x for x in range(10) if x % 2]?",
+      "expected_sections": [
+        "answer_1"
+      ],
+      "expected_topics": [
+        "filtering",
+        "example_output"
+      ],
+      "answer": "The list produced by `[x for x in range(10) if x % 2]` is `[1, 3, 5, 7, 9]`.",
+      "retrieved_sources": [
+        {
+          "passage_id": "answer_3_2",
+          "section": "answer_3",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.72176
+        },
+        {
+          "passage_id": "answer_1_3",
+          "section": "answer_1",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.717351
+        },
+        {
+          "passage_id": "answer_1_4",
+          "section": "answer_1",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.713444
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_error": null,
+      "failure_reasons": [],
+      "manual_review_required": true
+    },
+    {
+      "id": "q07",
+      "question": "How can map() and lambda be used instead of a list comprehension?",
+      "expected_sections": [
+        "answer_1"
+      ],
+      "expected_topics": [
+        "map_lambda"
+      ],
+      "answer": "Yes, map() with lambda can be used instead of a list comprehension to achieve the same result. The passage from \"answer_1_2\" states:\n\n\"Basically, we can do anything with x . Not only x**2 . For example, run a method of x : >>> [x.strip() for x in ('foo\\n', 'bar\\n', 'baz\\n')] ['foo', 'bar', 'baz'] Or use x as another function's argument: >>> [int(x) for x in ('1', '2', '3')] [1, 2, 3] We can also, for example, use x as the key of a dict object. Let's see: >>> d = {'foo': '10', 'bar': '20', 'baz': '30'} >>> [d[x] for x in ('foo', 'bar')] ['10', '20']\"\n\nThis shows that map() with lambda can be used to apply a function (in this case, x**2) to each element of an iterable and collect the results into a new list. It's more concise than using nested loops or list comprehensions, especially when dealing with complex operations on individual elements.",
+      "retrieved_sources": [
+        {
+          "passage_id": "answer_1_2",
+          "section": "answer_1",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.825577
+        },
+        {
+          "passage_id": "answer_1_1",
+          "section": "answer_1",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.764474
+        },
+        {
+          "passage_id": "answer_5_1",
+          "section": "answer_5",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.716043
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_error": null,
+      "failure_reasons": [],
+      "manual_review_required": true
+    },
+    {
+      "id": "q08",
+      "question": "What is a dictionary comprehension?",
+      "expected_sections": [
+        "answer_1"
+      ],
+      "expected_topics": [
+        "dictionary_comprehension"
+      ],
+      "answer": "A dictionary comprehension is a high-level, declarative way to create dictionaries in Python. It allows you to specify how to construct the dictionary from an iterable source, similar to list comprehensions. The syntax is [key_expression for value in sequence if condition]. This provides a concise and readable way to create dictionaries, making code more maintainable.",
+      "retrieved_sources": [
+        {
+          "passage_id": "answer_5_5",
+          "section": "answer_5",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.751234
+        },
+        {
+          "passage_id": "answer_5_1",
+          "section": "answer_5",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.720225
+        },
+        {
+          "passage_id": "answer_5_2",
+          "section": "answer_5",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.666903
+        }
+      ],
+      "retrieval_hit": false,
+      "answer_error": null,
+      "failure_reasons": [
+        "expected_section_not_retrieved"
+      ],
+      "manual_review_required": true
+    },
+    {
+      "id": "q09",
+      "question": "Give the general form of a dictionary comprehension.",
+      "expected_sections": [
+        "answer_1"
+      ],
+      "expected_topics": [
+        "dictionary_comprehension"
+      ],
+      "answer": "The general form of a dictionary comprehension is:\n\nd = {key: value for key, value in iterable}\n\nWhere:\n- `key` is a variable that holds the keys of the resulting dictionary\n- `value` is any Python expression, typically a variable that holds values to be associated with the keys\n- `iterable` is an iterable source of key-value pairs, typically a sequence or generator\n\nFor example:\n\nd = {n: n**2 for n in range(5)}\n\nThis creates a dictionary where each key is an integer from 0 to 4, and the corresponding value is its square.",
+      "retrieved_sources": [
+        {
+          "passage_id": "answer_5_5",
+          "section": "answer_5",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.723132
+        },
+        {
+          "passage_id": "answer_5_1",
+          "section": "answer_5",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.708728
+        },
+        {
+          "passage_id": "answer_5_2",
+          "section": "answer_5",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.681204
+        }
+      ],
+      "retrieval_hit": false,
+      "answer_error": null,
+      "failure_reasons": [
+        "expected_section_not_retrieved"
+      ],
+      "manual_review_required": true
+    },
+    {
+      "id": "q10",
+      "question": "What are set comprehensions?",
+      "expected_sections": [
+        "answer_1",
+        "answer_5"
+      ],
+      "expected_topics": [
+        "set_comprehension"
+      ],
+      "answer": "Set comprehensions are a type of comprehension that returns a set instead of a list. They are similar to list comprehensions but return a set rather than an ordered collection like a list. The syntax for set comprehensions is different from list comprehensions, as they use the `set` function to create sets. Set builder notation is used to define sets by specifying a predicate, which determines the elements that should be included in the set. This notation is used to create sets from collections, similar to how list comprehensions are used to create lists. The predicate in set builder notation specifies which items should be kept, and the empty predicate includes all items unless they are explicitly excluded. The order of elements in a set is not guaranteed, unlike lists.",
+      "retrieved_sources": [
+        {
+          "passage_id": "answer_4_1",
+          "section": "answer_4",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.765438
+        },
+        {
+          "passage_id": "answer_1_6",
+          "section": "answer_1",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.750969
+        },
+        {
+          "passage_id": "answer_4_2",
+          "section": "answer_4",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.737127
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_error": null,
+      "failure_reasons": [],
+      "manual_review_required": true
+    },
+    {
+      "id": "q11",
+      "question": "Does Python have tuple comprehensions?",
+      "expected_sections": [
+        "answer_2"
+      ],
+      "expected_topics": [
+        "tuple_comprehension"
+      ],
+      "answer": "Yes, Python does have tuple comprehensions. The passage mentions that \"tuple comprehensions\" are not available but suggests exploring generator expressions instead, which can be used to create tuples.",
+      "retrieved_sources": [
+        {
+          "passage_id": "answer_2_1",
+          "section": "answer_2",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.799291
+        },
+        {
+          "passage_id": "answer_5_5",
+          "section": "answer_5",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.763791
+        },
+        {
+          "passage_id": "answer_5_1",
+          "section": "answer_5",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.694263
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_error": null,
+      "failure_reasons": [],
+      "manual_review_required": true
+    },
+    {
+      "id": "q12",
+      "question": "What is a generator expression?",
+      "expected_sections": [
+        "answer_1",
+        "answer_2"
+      ],
+      "expected_topics": [
+        "generator_expression"
+      ],
+      "answer": "A generator expression is a high-level and declarative way to create sequences in Python. It's defined by the syntax `[EXPRESSION for VARIABLE in SEQUENCE]`, where `EXPRESSION` is any Python expression, typically containing a variable. The `SEQUENCE` defines the source of values that the variable enumerates through.\n\nFor example, consider the snippet `[n ** 2 for n in range(5)]`. Here, `EXPRESSION` is `n ** 2`, the variable `n` is defined in the `SEQUENCE` as `range(5)`. The resulting sequence is a list of squares from 0 to 4.\n\nGenerator expressions are useful for creating sequences without the overhead of list construction, making them efficient for large datasets. They can be used to create sequences from complex expressions or transformations of existing data.\n\nIn summary, a generator expression is a concise way to create sequences in Python by specifying an expression and source sequence.",
+      "retrieved_sources": [
+        {
+          "passage_id": "answer_5_2",
+          "section": "answer_5",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.663351
+        },
+        {
+          "passage_id": "answer_2_1",
+          "section": "answer_2",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.643858
+        },
+        {
+          "passage_id": "answer_1_8",
+          "section": "answer_1",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.643107
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_error": null,
+      "failure_reasons": [],
+      "manual_review_required": true
+    },
+    {
+      "id": "q13",
+      "question": "What does (i for i in range(5)) return?",
+      "expected_sections": [
+        "answer_1"
+      ],
+      "expected_topics": [
+        "generator_expression"
+      ],
+      "answer": "The expression `(i for i in range(5))` returns a generator. This generator yields the values from `range(5)`, which are integers starting from 0 up to but not including 5. Therefore, the generator will produce the following values:\n\n1. `0`\n2. `1`\n3. `2`\n4. `3`\n5. `4`\n\nSo, the answer to \"What does (i for i in range(5)) return?\" is a generator that yields the sequence of integers from 0 to 4.",
+      "retrieved_sources": [
+        {
+          "passage_id": "answer_6_1",
+          "section": "answer_6",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.656832
+        },
+        {
+          "passage_id": "answer_1_7",
+          "section": "answer_1",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.652339
+        },
+        {
+          "passage_id": "answer_1_8",
+          "section": "answer_1",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.649076
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_error": null,
+      "failure_reasons": [],
+      "manual_review_required": true
+    },
+    {
+      "id": "q14",
+      "question": "How does a generator expression differ from a list comprehension?",
+      "expected_sections": [
+        "answer_1",
+        "answer_2"
+      ],
+      "expected_topics": [
+        "generator_expression"
+      ],
+      "answer": "A generator expression differs from a list comprehension in that it is used to create an iterable object, which can be iterated over without consuming memory for the entire list. This is particularly useful when dealing with large datasets or when you want to process data lazily, i.e., only as much as needed. In contrast, a list comprehension creates an actual list in memory and consumes all elements at once.\n\nFor example:\n\n**List Comprehension:**\n```python\nsquares = [n ** 2 for n in range(5)]\n```\nHere, `squares` is a list containing the squares of numbers from 0 to 4.\n\n**Generator Expression:**\n```python\nsquares = (n ** 2 for n in range(5))\n```\nHere, `squares` is an iterator that generates the squares of numbers from 0 to 4 on-the-fly, without storing all values in memory.\n\nThe key difference is that a list comprehension creates an entire list at once, whereas a generator expression yields values one by one as needed. This makes generators more memory-efficient for large datasets.\n\n**Example:**\n```python\nsquares = [n ** 2 for n in range(10)]\nprint(squares)  # Output: [0, 1, 4, 9, 16, 25, 36, 49, 64, 81]\n\nsquares = (n ** 2 for n in range(10))\nprint(list(squares))  # Output: [0, 1, 4, 9, 16, 25, 36, 49, 64, 81]\n```\nIn the generator expression example, `squares` is a sequence of squares generated lazily. This makes it ideal for processing large datasets or when you need to handle memory efficiently.\n\nIn summary, while both list comprehensions and generator expressions are used for creating lists from iterables, the main difference is that a list comprehension creates an entire list in memory at once, whereas a generator expression yields values one by one on-the-fly. This makes generators more memory-efficient for large datasets or when you need to process data lazily.",
+      "retrieved_sources": [
+        {
+          "passage_id": "answer_5_2",
+          "section": "answer_5",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.797969
+        },
+        {
+          "passage_id": "answer_2_1",
+          "section": "answer_2",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.772779
+        },
+        {
+          "passage_id": "answer_4_1",
+          "section": "answer_4",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.767221
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_error": null,
+      "failure_reasons": [],
+      "manual_review_required": true
+    },
+    {
+      "id": "q15",
+      "question": "Why can list comprehensions improve readability?",
+      "expected_sections": [
+        "answer_1",
+        "answer_5"
+      ],
+      "expected_topics": [
+        "readability"
+      ],
+      "answer": "List comprehensions improve readability by allowing developers to create lists in a more declarative manner, where the intention is clear from the code itself. This contrasts with traditional methods that require specifying each step of the process, making it harder to understand what is happening at a glance. The passage from answer_5_1 highlights this by comparing two snippets of code, one using a list comprehension and the other with an explicit loop. The syntax of list comprehensions is designed to be intuitive, resembling mathematical notation used in set builder notation. This visual similarity helps readers understand the process more quickly and intuitively, thus improving readability.\n\nThe passage from answer_4_1 provides additional context by explaining the mathematical background of list comprehensions, showing how they are a form of set builder notation. This explanation further supports the idea that list comprehensions are designed to be readable and maintainable, as they mimic natural mathematical notation.\n\nIn summary, list comprehensions improve readability by providing a concise and intuitive way to create lists, making the code more understandable at a glance. This visual similarity to mathematical notation helps readers quickly grasp what is happening in the code, thus enhancing readability and maintainability.",
+      "retrieved_sources": [
+        {
+          "passage_id": "answer_5_1",
+          "section": "answer_5",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.787707
+        },
+        {
+          "passage_id": "answer_4_1",
+          "section": "answer_4",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.757726
+        },
+        {
+          "passage_id": "answer_1_1",
+          "section": "answer_1",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.723271
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_error": null,
+      "failure_reasons": [],
+      "manual_review_required": true
+    },
+    {
+      "id": "q16",
+      "question": "Why can list comprehensions improve maintainability?",
+      "expected_sections": [
+        "answer_5"
+      ],
+      "expected_topics": [
+        "maintainability"
+      ],
+      "answer": "List comprehensions improve maintainability by providing a concise way to create lists. They allow developers to specify the desired list in one line, making code more readable and easier to understand. This is particularly useful for complex operations or when creating lists based on conditions, as demonstrated in the passage where list comprehensions are used to create squares from a range of numbers. The syntax is designed to be natural, similar to set builder notation in mathematics, which aids readability and maintainability.",
+      "retrieved_sources": [
+        {
+          "passage_id": "answer_5_1",
+          "section": "answer_5",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.749201
+        },
+        {
+          "passage_id": "answer_4_1",
+          "section": "answer_4",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.729308
+        },
+        {
+          "passage_id": "answer_1_1",
+          "section": "answer_1",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.695576
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_error": null,
+      "failure_reasons": [],
+      "manual_review_required": true
+    },
+    {
+      "id": "q17",
+      "question": "What does the expression n ** 2 calculate in the examples?",
+      "expected_sections": [
+        "answer_5"
+      ],
+      "expected_topics": [
+        "squaring"
+      ],
+      "answer": "The expression `n ** 2` calculates the square of each number in the sequence. In the examples, it is used to create a list where each element is the square of an integer from `range(5)`. For instance, in `[n ** 2 for n in range(5)]`, `n ** 2` is calculated for each `n` from `0` to `4`, resulting in the list `[0, 1, 4, 9, 16]`. This expression is used to generate a list of squares efficiently.",
+      "retrieved_sources": [
+        {
+          "passage_id": "answer_5_2",
+          "section": "answer_5",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.651361
+        },
+        {
+          "passage_id": "answer_5_3",
+          "section": "answer_5",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.628557
+        },
+        {
+          "passage_id": "answer_5_1",
+          "section": "answer_5",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.60086
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_error": null,
+      "failure_reasons": [],
+      "manual_review_required": true
+    },
+    {
+      "id": "q18",
+      "question": "What is the difference between declaring a list and specifying how to build it?",
+      "expected_sections": [
+        "answer_5"
+      ],
+      "expected_topics": [
+        "declarative_style"
+      ],
+      "answer": "The difference between declaring a list and specifying how to build it lies in the syntax used. In Python, when you write `[EXPRESSION for VARIABLE in SEQUENCE]`, `EXPRESSION` is an expression that defines what kind of list you want, while `SEQUENCE` specifies how to create the list. This is why a comprehension is considered high-level and declarative, as it allows for more concise code by abstracting the creation process. On the other hand, `squares = [n ** 2 for n in range(5)]` is a more traditional way of building the list, where `n ** 2` defines what values should be in the list, and `range(5)` specifies the source of these values. This approach is more verbose but provides a clearer understanding of how each element in the list is constructed.",
+      "retrieved_sources": [
+        {
+          "passage_id": "answer_4_1",
+          "section": "answer_4",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.691646
+        },
+        {
+          "passage_id": "answer_5_2",
+          "section": "answer_5",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.687618
+        },
+        {
+          "passage_id": "answer_5_1",
+          "section": "answer_5",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.668919
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_error": null,
+      "failure_reasons": [],
+      "manual_review_required": true
+    },
+    {
+      "id": "q19",
+      "question": "Can comprehensions be used with dictionaries and sets as well as lists?",
+      "expected_sections": [
+        "answer_1",
+        "answer_5"
+      ],
+      "expected_topics": [
+        "comprehension_types"
+      ],
+      "answer": "Yes, comprehensions can be used with dictionaries and sets as well as lists. The passage from \"answer_5_1\" states: \"A list comprehension is a high level, declarative way to create a list in Python. The main benefits of comprehensions are readability and maintainability.\" This indicates that dictionaries, sets, and other data structures can be used with comprehensions for similar purposes. The passage from \"answer_5_5\" further elaborates on this by mentioning: \"Also, remember that Python allows you to write other kinds of comprehensions other than lists: dictionary comprehensions set comprehensions.\" Therefore, the answer to your question is yes, comprehensions can be used with dictionaries and sets as well as lists.",
+      "retrieved_sources": [
+        {
+          "passage_id": "answer_4_1",
+          "section": "answer_4",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.797409
+        },
+        {
+          "passage_id": "answer_5_5",
+          "section": "answer_5",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.79506
+        },
+        {
+          "passage_id": "answer_5_1",
+          "section": "answer_5",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.784111
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_error": null,
+      "failure_reasons": [],
+      "manual_review_required": true
+    },
+    {
+      "id": "q20",
+      "question": "What kinds of operations can be applied to members of an iterable in a list comprehension?",
+      "expected_sections": [
+        "answer_1"
+      ],
+      "expected_topics": [
+        "iterables",
+        "transformation"
+      ],
+      "answer": "List comprehensions in Python allow you to create lists by applying operations on members of an iterable. You can use list comprehensions for various purposes, such as generating new lists based on existing sequences or iterables. The syntax of list comprehensions is designed to be concise and readable, making them a powerful tool for working with data in Python. They are particularly useful when you need to create lists based on conditions or transformations of elements from another sequence.",
+      "retrieved_sources": [
+        {
+          "passage_id": "answer_4_1",
+          "section": "answer_4",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.761078
+        },
+        {
+          "passage_id": "answer_5_1",
+          "section": "answer_5",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.75963
+        },
+        {
+          "passage_id": "answer_1_1",
+          "section": "answer_1",
+          "source": "https://stackoverflow.com/questions/34835951",
+          "similarity": 0.754308
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_error": null,
+      "failure_reasons": [],
+      "manual_review_required": true
+    }
+  ]
+}
