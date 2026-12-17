@@ -580,3 +580,302 @@ An out-of-scope question returns a rejected response instead of asking the chat 
 
 The API currently binds to 127.0.0.1, so it is intended for local testing.
 ```
+
+---
+
+## 20. Production-readiness experiment: API latency
+
+File:
+
+```text
+app/measure_latency.py
+Purpose:
+- measures how long one in-scope API request takes;
+- records the HTTP status;
+- records the application status;
+- creates a baseline for future performance improvements.
+Keep the API server running:
+./start_api.sh
+From a second Terminal, run:
+python app/measure_latency.py
+The output includes:
+http_status: 200
+application_status: answered
+elapsed_ms: <measured value>
+The elapsed_ms value depends on the local computer, network connection, LM Studio server, and model load state. It is a baseline measurement, not a fixed performance guarantee.
+```
+
+The cached API passed all six regression tests, so the optimization preserved behavior.
+
+## Next, record this completed performance experiment in APP_GUIDE.md. Append:
+
+## 21. Embedding-cache performance experiment
+
+The original retrieval path embedded all 21 passages for every question.
+
+Baseline retrieval timing:
+
+```text
+retrieval_ms: 1250.88
+A reusable cache was created in:
+documents/passage_embeddings.json
+The cache contains:
+- 21 passage embeddings;
+- vector length 768;
+- embedding model text-embedding-nomic-embed-text-v1.5.
+Cached retrieval timing:
+cached_retrieval_ms: 201.87
+The cached retriever returned the same top passages and similarity scores as the original retriever.
+
+The five-request API latency comparison was:
+original_average_ms: 3404.71
+cached_average_ms: 2233.38
+This is an approximate reduction of 34% in average response time for the tested question.
+
+The cached API also passed all six regression tests:
+Ran 6 tests
+OK
+The cache must be rebuilt whenever the passage index changes or a different embedding model is selected.
+
+After adding it, the next learning topic will be cache invalidation and index versioning.
+```
+
+---
+
+## 22. Embedding-cache execution steps
+
+### 22.1 Build the embedding cache
+
+File: `app/build_embedding_cache.py`
+
+Run from the project root:
+
+    python app/build_embedding_cache.py
+
+Expected output:
+
+    output: documents/passage_embeddings.json
+    passage_count: 21
+    vector_length: 768
+    embedding_model: text-embedding-nomic-embed-text-v1.5
+
+This creates:
+
+    documents/passage_embeddings.json
+
+Rebuild the cache whenever:
+
+- `documents/stackoverflow_passages.json` changes;
+- the embedding model changes;
+- the passage chunking logic changes.
+
+### 22.2 Test cached retrieval
+
+File: `app/retrieval_cached.py`
+
+Run:
+
+    python app/retrieval_cached.py "What is a list comprehension in Python?"
+
+The result should show the same top passage IDs and similarity scores as the original retriever.
+
+### 22.3 Measure cached retrieval latency
+
+File: `app/measure_cached_retrieval_latency.py`
+
+Run:
+
+    python app/measure_cached_retrieval_latency.py
+
+Observed result:
+
+    retrieved_count: 3
+    cached_retrieval_ms: 201.87
+
+The earlier uncached retrieval measurement was:
+
+    retrieval_ms: 1250.88
+
+### 22.4 Test the cached answer service
+
+File: `app/service_cached.py`
+
+Run:
+
+    python app/service_cached.py "What is a list comprehension in Python?"
+
+The JSON response should include:
+
+- `status`;
+- `answer`;
+- `top_similarity`;
+- retrieved `passage_id` values;
+- similarity scores;
+- source URLs.
+
+### 22.5 Start the cached API server
+
+File: `app/api_server_cached.py`
+
+Stop any existing API server with `Ctrl+C`, then run:
+
+    python app/api_server_cached.py
+
+Expected startup output:
+
+    server: http://127.0.0.1:8000
+    endpoints: GET /health, POST /ask
+
+### 22.6 Test the cached API
+
+From a second Terminal:
+
+    curl -sS -X POST "http://127.0.0.1:8000/ask" \
+      -H "Content-Type: application/json" \
+      --data '{"question":"What is a list comprehension in Python?"}'
+
+The response should contain:
+
+    "status": "answered"
+
+It should also include source attribution.
+
+### 22.7 Measure cached API latency
+
+File: `app/measure_cached_api_latency.py`
+
+Run:
+
+    python app/measure_cached_api_latency.py
+
+Observed result:
+
+    request_count: 5
+    minimum_ms: 2125.13
+    maximum_ms: 2446.72
+    average_ms: 2233.38
+
+The earlier uncached API average was:
+
+    average_ms: 3404.71
+
+### 22.8 Run regression tests against the cached API
+
+Keep `app/api_server_cached.py` running.
+
+From a second Terminal:
+
+    python -m unittest discover -s tests -p "test_*.py" -v
+
+Observed result:
+
+    Ran 6 tests
+    OK
+
+This confirms that cached retrieval preserved:
+
+- health-check behavior;
+- successful in-scope answers;
+- unclear-question rejection;
+- out-of-scope rejection;
+- invalid JSON rejection;
+- missing-question rejection.
+
+---
+
+## 23. Answer-quality review
+
+File:
+
+    ANSWER_REVIEW.md
+
+The answer-quality review checked:
+
+- factual correctness;
+- completeness;
+- clarity;
+- source support;
+- overall usability.
+
+The reviewed question was:
+
+    What is a list comprehension in Python?
+
+The reviewed answer:
+
+- correctly explained list comprehensions;
+- gave a valid squares example;
+- compared a list comprehension with a regular `for` loop;
+- included deterministic passage IDs;
+- included similarity scores;
+- included the source URL.
+
+Training review result:
+
+    Factual correctness: Pass
+    Completeness: Pass
+    Clarity: Pass
+    Source support: Pass
+    Overall result: Pass
+
+The source attribution was displayed separately from the model-generated
+answer. This keeps source display under application control instead of
+depending on the language model to write citation IDs correctly.
+
+This review is recorded as a training assumption that no outside-user issues
+were found. In a real project, the result should be based on feedback from
+another person who ran the project.
+
+---
+
+## 24. Weeks 9–12 completion status
+
+For this training project, the Weeks 9–12 deliverable is considered complete
+under the stated outside-user-review assumption.
+
+The project now includes:
+
+- a runnable command-line application;
+- a local HTTP API;
+- environment-based LM Studio configuration;
+- a startup script;
+- empty-question handling;
+- unclear-question handling;
+- out-of-scope rejection;
+- evidence-grounded answers;
+- deterministic source attribution;
+- retrieval evaluation;
+- API regression tests;
+- invalid-request tests;
+- embedding caching;
+- cache freshness detection;
+- latency measurements;
+- answer-quality review instructions;
+- setup and application documentation.
+
+The original Step 4 evaluation remains available in the `documents/` directory.
+
+The corrected retrieval evaluation achieved:
+
+    retrieval_hits: 20/20
+    retrieval_hit_rate: 100.0%
+
+The API regression suite achieved:
+
+    Ran 8 tests
+    OK
+
+The cache-freshness tests confirmed that:
+
+- the current cache matches the passage index;
+- changed passage content is detected;
+- stale cache usage is rejected.
+
+Known limitations remain:
+
+- the relevance threshold of `0.60` is provisional;
+- answer quality depends on the local chat model;
+- the current API is intended for local use;
+- the cache must be rebuilt when passage content or the embedding model changes;
+- the outside-user review has been assumed for training purposes rather than
+  independently verified.
